@@ -251,69 +251,86 @@ body {
     flex-shrink: 0;
 }
 @media (max-width: 1023px) {
+    /* 1. 전체 배경의 좌우 여백을 확 줄여야 안 잘립니다 */
+    #background {
+        padding-top: 70px;
+        padding-left: 15px;  /* 기존 50px에서 15px로 변경 */
+        padding-right: 15px; /* 기존 50px에서 15px로 변경 */
+        padding-bottom: 30px;
+    }
 
+    /* 2. 메인 컨테이너가 화면 꽉 차게 */
     .container {
-        flex-direction: column; 
-    }
-    .menu {
-        align-items: flex-start;
-    }
-    .menubtn {
-        
-        width:90px;
-        height:50px;
-    }
-    #logo {
-        width:120px;
-        height:45px;
-        margin-left:0px;
-        margin-right:20px;
-    }
-    
-    #input-box {
-        width: 100%; 
-    }
-    #output-box {
+        flex-direction: column;
         width: 100%;
-        height: auto;
-    }
-
-    .container2 {
-        justify-content: center; 
-    }
-
-    .databox {
-        width: calc(50% - 10px);
-        height: 200px; 
+        gap: 20px;
     }
 
     #header {
-        height: 50px; 
+        height: 60px; /* 로고와 버튼이 겹치지 않게 약간 높임 */
     }
 
-    #background {
-        padding-top: 70px;
+    .menu {
+        height: 60px;
+        padding-left: 10px;
     }
 
-    #graph-box {
-        width: 100%;
-        height: auto; 
-        padding-bottom: 40px;
+    .menubtn {
+        width: 80px;
+        height: 60px;
+        font-size: 14px;
     }
 
+    #logo {
+        width: 100px;
+        height: auto;
+        margin-left: 5px;
+        margin-right: 10px;
+    }
+
+    /* 3. 박스들의 고정 너비를 해제하고 100%로 설정 */
+    #input-box, #output-box, #graph-box, #financialdata-box {
+        width: 100% !important; /* 강제로 100% 적용 */
+        min-width: 0;           /* 최소 너비 제한 해제 */
+        flex: none;             /* flex-basis 값 무시 */
+        height: auto;
+        margin-left: 0;         /* 혹시 모를 마진 제거 */
+        box-sizing: border-box; /* 패딩이 너비에 포함되도록 */
+    }
+
+    /* 4. 데이터 박스 정렬 */
+    .container2 {
+        justify-content: center;
+        gap: 10px;
+    }
+
+    .databox {
+        width: calc(50% - 10px); /* 2열 배치 */
+        height: auto;
+        padding: 15px 0;
+    }
+
+    /* 5. 그래프 영역 핵심 수정 */
     .container5 {
         flex-direction: column; 
         align-items: center;    
-        margin-left: 0;        
-        gap: 50px;             
-        margin-bottom: 20px;
+        margin-left: 0 !important; /* [중요] PC용 150px 마진을 0으로 강제 초기화 */
+        gap: 30px;              
+        width: 100%;
+        padding: 0;
     }
 
-    
     .container5 > div {
         width: 100% !important;
-        max-width: 350px;
-        height: 300px !important;
+        max-width: 320px;       /* 폰 화면 폭에 맞게 조절 */
+        height: 250px !important;
+    }
+
+    /* 6. 금융 데이터 입력칸들 세로 정렬 대응 */
+    .container3, .container4 {
+        padding-left: 10px;
+        justify-content: center;
+        margin-top: 10px;
     }
 }
 
