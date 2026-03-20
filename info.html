@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ROI</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="header">
+        <form action="#" class="menu">
+            <a href="index.html">
+                <img src="로고.png" alt="로고"id="logo">
+            </a>
+            <a href="insight.html">
+                <input type="button" id="insight" class="menubtn" value="데이터분석">
+            </a>
+            <a href="compare.html">
+                <input type="button" id="compare" class="menubtn" value="비교분석">
+            </a>
+            <a href="info.html">
+                <input type="button" id="info" class="menubtn" value="정보관리">
+            </a>
+        </form>
+    </div>
+
+
+    <div id="background">
+        <div class="container">
+            <div id="input-box" class="cbox">
+                <h6 id="teamselection">Team Selection</h6>
+                <p class="selectwri">사업부 선택</p>
+                <select id="dept-select" class="selectlist" onchange="changeTeam()">
+                    <option value="솔루션">솔루션 사업부</option>
+                    <option value="iot">IOT 사업부</option>
+                </select>
+
+                <p class="selectwri" >팀 선택</p>
+                <select id="team-select" class="selectlist" >
+                    <option>개발 1팀</option>
+                    <option>개발 2팀</option>
+                    <option>유지보수팀</option>
+                    <option>RPA 포탈팀</option>
+                </select>
+                <input type="button" id="insight-start" value="정보 관리">
+            </div>
+            <div id="output-box" class="cbox">
+                <h6 id="dataanalysis">Information Management</h6>
+                <div class="container3">
+                    <div class="info1">
+                        <p id="isa" class="jikgb">이사</p> 
+                        <input type="number" class="myeng"> (명)
+                        <input type="number" class="won"> (원)
+                    </div>
+
+                    <div class="info2">
+                        <p id="susuk" class="jikgb">수석</p> 
+                        <input type="number" class="myeng"> (명)
+                        <input type="number" class="won"> (원)
+                    </div>
+
+                    <div class="info3">
+                        <p id="junmoon" class="jikgb">전문</p> 
+                        <input type="number" class="myeng"> (명)
+                        <input type="number" class="won"> (원)
+                    </div>
+
+                    <div class="info4">
+                        <p id="chakim" class="jikgb">책임</p>  
+                        <input type="number" class="myeng"> (명)
+                        <input type="number" class="won"> (원)
+                    </div>
+
+                    <div class="info5">
+                        <p id="yungoo" class="jikgb">연구원</p>  
+                        <input type="number" class="myeng"> (명)
+                        <input type="number" class="won"> (원)
+                    </div>
+                    <input type="button" id="updateinfo" value="Update Information">
+                </div>
+                
+            </div>
+            <div id="financialdata-box" class="cbox">
+                <h6 id="dataanalysis">Financial Data</h6>
+                <div class="container4">
+                    <div class="info6">
+                        <p id="moc" class="monthlyname">Monthly Operating Cost</p>  
+                        <input type="number" class="monthlycost"> (원)
+                    </div>
+                    <div class="info7">
+                        <p id="mr" class="monthlyname">Monthly Revenue</p>  
+                        <input type="number" class="monthlycost"> (원)
+                    </div>
+                    <input type="button" id="updatedata" value="Update data">
+                </div>
+                
+            </div>
+        
+        </div>
+    </div >
+    <script src="script.js"></script>
+</body>
+</html>

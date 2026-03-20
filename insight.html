@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ROI</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+    <div id="header">
+        <form action="#" class="menu">
+            <a href="index.html">
+                <img src="로고.png" alt="로고"id="logo">
+            </a>
+            <a href="insight.html">
+                <input type="button" id="insight" class="menubtn" value="데이터분석">
+            </a>
+            <a href="compare.html">
+                <input type="button" id="compare" class="menubtn" value="비교분석">
+            </a>
+            <a href="info.html">
+                <input type="button" id="info" class="menubtn" value="정보관리">
+            </a>
+        </form>
+    </div>
+
+
+    <div id="background">
+        <div class="container">
+            <div id="input-box" class="cbox">
+                <h6 id="teamselection">Team Selection</h6>
+                <p class="selectwri">사업부 선택</p>
+                <select id="dept-select" class="selectlist" onchange="changeTeam()">
+                    <option value="전사">전사</option>
+                    <option value="솔루션">솔루션 사업부</option>
+                    <option value="iot">IOT 사업부</option>
+                </select>
+
+                <p class="selectwri" >팀 선택</p>
+                <select id="team-select" class="selectlist" disabled>
+                    <option>전사</option>
+                </select>
+                <input type="button" id="insight-start" value="데이터 분석 실행">
+            </div>
+            <div id="output-box" class="cbox">
+                <h6 id="dataanalysis">Data Analysis</h6>
+                <div class="container2">
+                    <div id="ingunbe"class="databox">
+                        <p class="data-name">월 인건비</p>
+                        <span id="ingunbe-value" class="data-value">0 만원</span>
+                    </div>
+                    <div id="unyoung"class="databox">
+                        <p class="data-name">월 운영비</p>
+                        <span id="unyoung-value" class="data-value">0 만원</span>
+                    </div>
+                    <div id="chong"class="databox">
+                        <p class="data-name">월 지출 (OPEX)</p>
+                        <span id="chong-value" class="data-value">0 만원</span>
+                    </div>
+                    <div id="maechul"class="databox">
+                        <p class="data-name">월 매출</p>
+                        <span id="maechul-value" class="data-value">0 만원</span>
+                    </div>
+                    <div id="roi"class="databox">
+                        <p class="data-name">투자 효율 (ROI)</p>
+                        <span id="roi-value" class="data-value">0%</span>
+                    </div>
+                </div>
+            </div>
+            <div id="graph-box" class="cbox" style="display: flex; align-items: center; justify-content: space-around;">
+                <h6 id="datagraph">Data Graph</h6> 
+                <div class="container5">
+                    <div style="width: 250px; height: 250px; position: relative;">
+                        <canvas id="roiChart"></canvas>
+                        <div id="roi-text" style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -10%); font-size: 20px; font-weight: bold;">0%</div>
+                    </div>
+                    <div style="width: 350px; height: 250px;">
+                        <canvas id="barChart"></canvas>
+                    </div>
+                </div>               
+                
+            </div>
+        
+        </div>
+    </div >
+    <script src="script.js"></script>
+</body>
+</html>
